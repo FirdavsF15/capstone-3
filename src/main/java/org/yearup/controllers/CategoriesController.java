@@ -36,6 +36,7 @@ public class CategoriesController
     public List<Category> getAll()
     {
         return categoryService.getAllCategories();
+
     }
 
     // add the appropriate annotation for a get action
