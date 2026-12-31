@@ -79,4 +79,10 @@ public class ShoppingCartService
         //this method is in this class by the way so no class.method call needed
         return getByUserId(userId);
     }
+
+    public void delete(int userId){
+        shoppingCartRepository.deleteByUserId(userId);
+    }
+
+
 }
