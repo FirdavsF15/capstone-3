@@ -58,7 +58,10 @@ public class ShoppingCartController
         User user = userService.getByUserName(userName);
         int userId = user.getId();
 
-        return (ResponseEntity<ShoppingCart>) ResponseEntity.status(HttpStatus.CREATED);
+        //method parameters will be the productId and userId, there is a method that uses these two parameters
+        ShoppingCart shoppingCart = shoppingCartService.addProductToCart(id, userId);
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(shoppingCart);
 
     }
 
