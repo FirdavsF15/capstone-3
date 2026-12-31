@@ -28,7 +28,6 @@ public class ShoppingCartService {
         //load users cart rows using repository
         List<CartItem> userCart = shoppingCartRepository.findByUserId(userId);
 
-        //go through each CartItem in ShoppingCart
         for (CartItem item : userCart) {
             //userId is used to find the list of cartitems for that id
             //each CartItem has that userId and a productId, use that productId

@@ -38,8 +38,7 @@ I was also taking a couple of college classes while doing Year Up and a week bef
 //we need the productId for the method and the comment already in here said each method requires Principal object
 public ResponseEntity<ShoppingCart> addProductToCart(@PathVariable int id, Principal principal){
     // get the currently logged in username
-    String userName = principal.getName();
-    // find database user by username
+    String userName = principal.getName();      
     User user = userService.getByUserName(userName);
     int userId = user.getId();
 

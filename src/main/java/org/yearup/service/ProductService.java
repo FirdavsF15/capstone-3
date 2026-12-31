@@ -41,7 +41,6 @@ public class ProductService {
         return productRepository.save(product);
     }
 
-    //phase 2 bug 2, update isnt updating the stock count
     public Product update(int productId, Product product) {
         Product existing = productRepository.findById(productId).orElseThrow();
         existing.setName(product.getName());
