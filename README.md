@@ -18,9 +18,9 @@ Features include:
 
 ## Instructions to run code
 - **1. Prerequisites:** running on JDK ms-17
-- **2. Clone the repository:** Easiest way is to click the green Code button,open with github desktop, and open using IntelliJ, open src/main/java/Main.java
-- **3. Project is now open in IntelliJ:** 
-- **4. Running the application:** take the sql file from the database folder, run that in mysqlworkbench, run the ecommerceapplication backend, and then from the frontend folder open the website to see everything
+- **2. Clone the repository:** Easiest way is to click the green Code button,open with github desktop, and open using IntelliJ, open src/main/java/org/yearup/ECommerceApplication.java
+- **3. Project is now open in IntelliJ** 
+- **4. Running the application:** take the create_database_clothingstore.sql sql file from the database folder, run that in mysqlworkbench, run the ecommerceapplication backend, and then from the frontend folder open the website to see everything
 - **5. Starting page 
 
 
@@ -76,6 +76,11 @@ public ShoppingCart addProductToCart(int productId, int userId){
         existingProduct.setQuantity(existingProduct.getQuantity()+1);
         shoppingCartRepository.save(existingProduct);
     }
+
+
+    //this method is in this class by the way so no class.method call needed
+    return getByUserId(userId);
+}
 ```
 
 

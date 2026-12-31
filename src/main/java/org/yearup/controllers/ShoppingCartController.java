@@ -19,7 +19,7 @@ import java.security.Principal;
 @CrossOrigin
 
 // use preauthorize to make sure the user is logged in
-@PreAuthorize("hasRole('ROLE_USER')")
+@PreAuthorize("isAuthenticated()")
 public class ShoppingCartController
 {
     // a shopping cart controller depends on the service layer
