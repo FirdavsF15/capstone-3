@@ -11,20 +11,17 @@ import org.yearup.repository.ShoppingCartRepository;
 import java.util.List;
 
 @Service
-public class ShoppingCartService
-{
+public class ShoppingCartService {
     // a shopping cart is built from cart rows plus a product lookup for each row
     private final ShoppingCartRepository shoppingCartRepository;
     private final ProductService productService;
 
-    public ShoppingCartService(ShoppingCartRepository shoppingCartRepository, ProductService productService)
-    {
+    public ShoppingCartService(ShoppingCartRepository shoppingCartRepository, ProductService productService) {
         this.shoppingCartRepository = shoppingCartRepository;
         this.productService = productService;
     }
 
-    public ShoppingCart getByUserId(int userId)
-    {
+    public ShoppingCart getByUserId(int userId) {
         //create a shopping cart that we are going to build out with the products
         ShoppingCart shoppingCart = new ShoppingCart();
 
@@ -32,7 +29,7 @@ public class ShoppingCartService
         List<CartItem> userCart = shoppingCartRepository.findByUserId(userId);
 
         //go through each CartItem in ShoppingCart
-        for(CartItem item : userCart){
+        for (CartItem item : userCart) {
             //userId is used to find the list of cartitems for that id
             //each CartItem has that userId and a productId, use that productId
             Product cartProduct = productService.getById(item.getProductId());
@@ -42,7 +39,7 @@ public class ShoppingCartService
             ShoppingCartItem shoppingCartItem = new ShoppingCartItem();
             shoppingCartItem.setProduct(cartProduct);
             shoppingCartItem.setQuantity(item.getQuantity());
-            //there is not setDiscountPercent method
+
 
             //add to the shoppingCart already created to build with the list we got using the userId
             shoppingCart.add(shoppingCartItem);
@@ -52,12 +49,11 @@ public class ShoppingCartService
     }
 
 
-
-    public ShoppingCart addProductToCart(int productId, int userId){
+    public ShoppingCart addProductToCart(int productId, int userId) {
 
         //check if that product/productId does or doesnt already exist in the users shoppingcart
         //so if we try to find that product in the cart using the repository and its not already there, it will return null
-        if(shoppingCartRepository.findByUserIdAndProductId(userId, productId) == null){
+        if (shoppingCartRepository.findByUserIdAndProductId(userId, productId) == null) {
             //create a new CartItem set the userId, productId and since its new quantity will be 1
             //instructions say "add (insert) the userId and productId to the shopping cart table"
             //so we are going to use CartItems
@@ -69,10 +65,10 @@ public class ShoppingCartService
             //product and categories use save here for the final creation/update
             shoppingCartRepository.save(newProduct);
 
-        }else{
+        } else {
             //if its existing in the cart, store the products info really quickly so we can update the quantity and save it back
             CartItem existingProduct = shoppingCartRepository.findByUserIdAndProductId(userId, productId);
-            existingProduct.setQuantity(existingProduct.getQuantity()+1);
+            existingProduct.setQuantity(existingProduct.getQuantity() + 1);
             shoppingCartRepository.save(existingProduct);
         }
 
@@ -82,7 +78,7 @@ public class ShoppingCartService
     }
 
     @Transactional
-    public void clearCart(int userId){
+    public void clearCart(int userId) {
         shoppingCartRepository.deleteByUserId(userId);
     }
 

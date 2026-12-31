@@ -1,6 +1,6 @@
 # Capstone 3 - Battleworld Blackmarket
 
-This is a e-commerce application for Firdavs's Battleworld Blackmarket. While I was in Battleworld I used the Spring Boot skills my mentor Dave taught me to get rich by creating a backend server with a MySQL database for data storage. Doom created Battleworld with free-WiFi and everyone has a device to access my blackmarket to shop around. 
+This is an e-commerce application for Firdavs's Battleworld Blackmarket. While I was in Battleworld I used the Spring Boot skills my mentor Dave taught me to get rich by creating a backend server with a MySQL database for data storage. Doom created Battleworld with free-WiFi and everyone has a device to access my blackmarket to shop around. 
 
 
 

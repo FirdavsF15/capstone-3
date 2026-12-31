@@ -20,22 +20,20 @@ import java.security.Principal;
 
 // use preauthorize to make sure the user is logged in
 @PreAuthorize("isAuthenticated()")
-public class ShoppingCartController
-{
+public class ShoppingCartController {
     // a shopping cart controller depends on the service layer
     private ShoppingCartService shoppingCartService;
     private UserService userService;
 
     @Autowired
-    public ShoppingCartController(ShoppingCartService shoppingCartService, UserService userService){
+    public ShoppingCartController(ShoppingCartService shoppingCartService, UserService userService) {
         this.shoppingCartService = shoppingCartService;
         this.userService = userService;
     }
 
     @GetMapping("")
     // each method in this controller requires a Principal object as a parameter
-    public ShoppingCart getCart(Principal principal)
-    {
+    public ShoppingCart getCart(Principal principal) {
         // get the currently logged in username
         String userName = principal.getName();
         // find database user by username
@@ -49,7 +47,7 @@ public class ShoppingCartController
 
     @PostMapping("products/{id}")
     //we need the productId for the method and the comment already in here said each method requires Principal object
-    public ResponseEntity<ShoppingCart> addProductToCart(@PathVariable int id, Principal principal){
+    public ResponseEntity<ShoppingCart> addProductToCart(@PathVariable int id, Principal principal) {
         // get the currently logged in username
         String userName = principal.getName();
         // find database user by username
@@ -69,9 +67,8 @@ public class ShoppingCartController
     // the BODY should be a ShoppingCartItem - quantity is the only value that will be updated; return the cart (200 OK)
 
 
-
     @DeleteMapping("")
-    public ShoppingCart deleteCart(Principal principal){
+    public ShoppingCart deleteCart(Principal principal) {
         String userName = principal.getName();
         // find database user by username
         User user = userService.getByUserName(userName);

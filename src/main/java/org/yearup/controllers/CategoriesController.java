@@ -17,15 +17,13 @@ import java.util.List;
 @RequestMapping("categories")
 
 @CrossOrigin
-public class CategoriesController
-{
+public class CategoriesController {
     private CategoryService categoryService;
     private ProductService productService;
 
 
-
     @Autowired
-    public CategoriesController(CategoryService categoryService, ProductService productService){
+    public CategoriesController(CategoryService categoryService, ProductService productService) {
         this.categoryService = categoryService;
         this.productService = productService;
     }
@@ -33,16 +31,14 @@ public class CategoriesController
 
     @GetMapping("")
     @PreAuthorize("permitAll()")
-    public List<Category> getAll()
-    {
+    public List<Category> getAll() {
         return categoryService.getAllCategories();
 
     }
 
     @GetMapping("{id}")
     @PreAuthorize("permitAll()")
-    public Category getById(@PathVariable int id)
-    {
+    public Category getById(@PathVariable int id) {
         // get the category by id
         Category category = categoryService.getById(id);
 
@@ -54,8 +50,7 @@ public class CategoriesController
 
 
     @GetMapping("{categoryId}/products")
-    public List<Product> getProductsById(@PathVariable int categoryId)
-    {
+    public List<Product> getProductsById(@PathVariable int categoryId) {
         // get a list of product by categoryId
 
         return productService.listByCategoryId(categoryId);
@@ -64,8 +59,11 @@ public class CategoriesController
 
     @PostMapping()
     @PreAuthorize("hasRole('ROLE_ADMIN')")
-    public ResponseEntity<Category> addCategory(@RequestBody Category category)
-    {
+    public ResponseEntity<Category> addCategory(@RequestBody Category category) {
+
+        if (category.getName() == null || category.getName().isBlank())
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Dave said no blank category name.");
+
         // insert the category and return it with status 201 Created
         Category saved = categoryService.create(category);
         return ResponseEntity.status(HttpStatus.CREATED).body(saved);
@@ -75,8 +73,11 @@ public class CategoriesController
 
     @PutMapping("{id}")
     @PreAuthorize("hasRole('ROLE_ADMIN')")
-    public Category updateCategory(@PathVariable int id, @RequestBody Category category)
-    {
+    public Category updateCategory(@PathVariable int id, @RequestBody Category category) {
+
+        if (category.getName() == null || category.getName().isBlank())
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Dave said no blank category name.");
+
         // update the category by id and return the updated category (200 OK)
         if (categoryService.getById(id) == null)
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
@@ -85,11 +86,9 @@ public class CategoriesController
     }
 
 
-
     @DeleteMapping("{id}")
     @PreAuthorize("hasRole('ROLE_ADMIN')")
-    public ResponseEntity<Void> deleteCategory(@PathVariable int id)
-    {
+    public ResponseEntity<Void> deleteCategory(@PathVariable int id) {
         // delete the category by id and return status 204 No Content
         if (categoryService.getById(id) == null)
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
