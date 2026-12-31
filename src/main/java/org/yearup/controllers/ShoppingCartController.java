@@ -46,9 +46,7 @@ public class ShoppingCartController
         return shoppingCartService.getByUserId(userId);
     }
 
-    // add a POST method to add a product to the cart - the url should be
-    // https://localhost:8080/cart/products/15  (15 is the productId to be added)
-    // return the updated cart with status 201 Created
+
     @PostMapping("products/{id}")
     //we need the productId for the method and the comment already in here said each method requires Principal object
     public ResponseEntity<ShoppingCart> addProductToCart(@PathVariable int id, Principal principal){
@@ -71,8 +69,7 @@ public class ShoppingCartController
     // the BODY should be a ShoppingCartItem - quantity is the only value that will be updated; return the cart (200 OK)
 
 
-    // add a DELETE method to clear all products from the current users cart
-    // https://localhost:8080/cart  - return the (now empty) cart so the front end can refresh it (200 OK)
+
     @DeleteMapping("")
     public ShoppingCart deleteCart(Principal principal){
         String userName = principal.getName();
