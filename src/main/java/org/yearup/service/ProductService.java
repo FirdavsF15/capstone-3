@@ -48,6 +48,7 @@ public class ProductService
         return productRepository.save(product);
     }
 
+    //phase 2 bug 2, update isnt updating the stock count
     public Product update(int productId, Product product)
     {
         Product existing = productRepository.findById(productId).orElseThrow();
@@ -58,6 +59,11 @@ public class ProductService
         existing.setSubCategory(product.getSubCategory());
         existing.setFeatured(product.isFeatured());
         existing.setImageUrl(product.getImageUrl());
+
+        //phase 2 bug 2, update isnt updating the stock count
+        //add that to change existing which will then be the updated product
+        existing.setStock(product.getStock());
+
         return productRepository.save(existing);
     }
 
